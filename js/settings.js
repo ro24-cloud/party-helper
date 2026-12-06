@@ -68,7 +68,7 @@ function saveSettings() {
   const seats = seatsOf(tables);
 
   if (!(fee > 0)) return showMessage('会費を入力してください。', false);
-  if (!seats.length) return showMessage('席を1つ以上入力してください。', false);
+  if (!seats.length) return showMessage('座席を1つ以上入力してください。', false);
 
   // 名簿を更新（同じ名前の人は、席や支払い状況を引き継ぐ）
   const people = names.map(name => {
@@ -83,18 +83,18 @@ function saveSettings() {
   S.tables = tables;
   S.seats = seats;
   save();
-  showMessage(`保存しました。会費 ${yen(fee)}・${people.length}人・席 ${seats.length}つ`, true);
+  showMessage(`保存しました。会費${yen(fee)}・${people.length}人・${seats.length}席`, true);
 }
 
 let resetArmed = false;
-const RESET_LABEL = '今回の席・集金を全消去';
+const RESET_LABEL = '設定リセット';
 
 /** 1回目でボタンを警告表示に、4秒以内にもう一度押すと実行 */
 function resetAll() {
   const btn = $('reset');
   if (!resetArmed) {
     resetArmed = true;
-    btn.textContent = 'もう一度押すと全消去';
+    btn.textContent = 'リセット確認';
     setTimeout(() => { resetArmed = false; btn.textContent = RESET_LABEL; }, 4000);
     return;
   }
@@ -104,7 +104,7 @@ function resetAll() {
   save();
   resetArmed = false;
   btn.textContent = RESET_LABEL;
-  showMessage('席と集金の記録を消しました。名簿は残っています。', true);
+  showMessage('座席と集金の設定をリセットしました。名簿は残っています。', true);
 }
 
 /** ボタンの動作を登録（起動時に1回） */
