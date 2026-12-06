@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>幹事の味方 席くじ集金</title>
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#1c2733;--sub:#5b6875;--line:#cfd6de;--ind:#1f3a5f;--onind:#fff;--acc:#d9542b;--ok:#2a7a4b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a21;--card:#1f2630;--ink:#e8edf2;--sub:#98a4b1;--line:#34404d;--ind:#8fb2e6;--onind:#10182a;--acc:#ff8a63;--ok:#6fcf97;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151a21;--card:#1f2630;--ink:#e8edf2;--sub:#98a4b1;--line:#34404d;--ind:#8fb2e6;--onind:#10182a;--acc:#ff8a63;--ok:#6fcf97;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;padding-bottom:72px}
+main{max-width:520px;margin:0 auto;padding:14px}
+h2{font-size:15px;margin:18px 0 8px;color:var(--sub);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+input,textarea,button{font:inherit;color:inherit}
+input[type=text],input[type=number],textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:18px}
+textarea{font-size:15px;min-height:96px}
+label{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
+.amt{font-size:44px;font-weight:800;text-align:right;padding:6px 4px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.sub{font-size:13px;color:var(--sub);text-align:right;min-height:20px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:16px 0;font-size:22px;font-weight:700;cursor:pointer}
+button:active{transform:scale(.97)}
+button.q{font-size:15px;padding:12px 0;border-color:var(--ind);color:var(--ind)}
+button.go{background:var(--ind);color:var(--onind);border-color:var(--ind);font-size:20px;margin-top:12px;width:100%;padding:18px 0}
+button.go:disabled{opacity:.4}
+button.small{font-size:14px;padding:8px 10px;font-weight:600}
+button.warn{color:var(--acc);border-color:var(--acc)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;border-radius:0;font-size:15px;padding:16px 0;background:transparent;color:var(--sub)}
+nav button[aria-selected=true]{color:var(--ind);box-shadow:inset 0 3px 0 var(--ind)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--sub)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.ref{color:var(--acc);font-weight:700}
+.hid{display:none!important}
+#result{position:fixed;inset:0;background:var(--ind);color:var(--onind);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;z-index:20}
+#result .nm{font-size:22px}
+#result .seat{font-size:clamp(56px,20vw,96px);font-weight:800;line-height:1.05}
+#result .ch{font-size:20px}
+#result button{margin-top:20px;background:var(--onind);color:var(--ind);border:0;padding:16px 48px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{padding:8px 12px;font-size:14px;border-radius:20px}.chip[aria-pressed=true]{background:var(--ind);color:var(--onind);border-color:var(--ind)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pp{font-size:16px;padding:12px 6px;text-align:left;display:flex;justify-content:space-between;gap:6px}.pp[aria-pressed=true]{background:var(--ind);color:var(--onind);border-color:var(--ind)}.pp.done{opacity:.45}.pp small{font-weight:600;font-size:13px}.big{font-size:30px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}select{font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.map{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.map svg,.mapcard svg{max-width:100%;height:auto}.mapcard{background:var(--card);border-radius:12px;padding:10px;max-width:92%;color:var(--ink)}.msg{color:var(--acc);font-size:14px;min-height:20px;margin-top:6px}
+.ok{color:var(--ok)}
+</style>
+</head>
+<body>
+<main>
+<section id="p-in">
+  <h2>席をひく（名前をタップ）</h2>
+  <div class="grid" id="unseated"></div>
+  <div class="sub" style="text-align:left;margin-top:6px" id="left"></div>
+  <h2>飛び入りを追加</h2>
+  <div class="row"><input type="text" id="addn" placeholder="名前" autocomplete="off"><button class="small" id="addb" style="flex:0 0 90px">追加</button></div>
+  <h2>決まった席</h2>
+  <div class="card" style="padding:4px 8px"><table id="seated"></table></div>
+  <h2>席の図</h2>
+  <div class="map" id="map"></div>
+</section>
+
+<section id="p-pay" class="hid">
+  <div class="stats" id="pst"></div>
+  <div class="sub" style="text-align:left;margin-top:8px" id="unp"></div>
+  <h2>払った人を選ぶ（複数OK）</h2>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="plist"></div>
+  <button class="small" id="selall" style="margin-top:8px;width:100%">表示中の未払いを全員選ぶ</button>
+  <h2>受け取った金額</h2>
+  <div class="card">
+    <div class="sub" id="need"></div>
+    <div class="amt" id="amt">¥0</div>
+    <div class="big" id="chg"></div>
+    <div class="row" id="quick" style="margin-top:8px"></div>
+    <div class="pad" id="pad"></div>
+  </div>
+  <button class="go" id="rec" disabled>記録する</button>
+  <div class="msg" id="pmsg"></div>
+  <h2>受け取りの記録</h2>
+  <div class="card" style="padding:4px 8px"><table id="recs"></table></div>
+  <div class="row" style="margin-top:10px"><button class="small" id="copy">未払いリストをコピー</button></div>
+  <div class="msg" id="cmsg"></div>
+</section>
+
+<section id="p-set" class="hid">
+  <h2>会費（1人）</h2>
+  <input type="number" id="fee" inputmode="numeric" min="0">
+  <h2>名簿（1行に1人）</h2>
+  <textarea id="names" rows="8"></textarea>
+  <h2>テーブル（席の候補）</h2>
+  <div id="tset"></div>
+  <div class="row"><button class="small" id="addt">テーブルを追加</button><button class="small" id="delt">最後を削除</button></div>
+  <p class="sub" style="text-align:left">席は「A-1」の形で作られます。四角は上下に、丸は円形に席が並びます。</p>
+  <div class="row" style="margin-top:14px">
+    <button class="small" id="save">設定を保存</button>
+    <button class="small warn" id="reset">今回の席・集金を全消去</button>
+  </div>
+  <div class="msg" id="smsg"></div>
+</section>
+</main>
+
+<nav role="tablist">
+  <button role="tab" aria-selected="true" data-t="in">席くじ</button>
+  <button role="tab" aria-selected="false" data-t="pay">集金</button>
+  <button role="tab" aria-selected="false" data-t="set">設定</button>
+</nav>
+
+<div id="result" class="hid" role="dialog">
+  <div class="nm" id="rn"></div>
+  <div class="seat" id="rs"></div>
+  <div class="mapcard" id="rmap"></div>
+  <button id="rok">OK</button>
+</div>
+
+<script>
+(function(){
+  var KEY='seatkitchen-v2';
+  var S={fee:5500,people:[],seats:[],tables:[],pays:[],nid:1};
+  function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o==='object')S=Object.assign(S,o)}}catch(e){}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  function genSeats(t,n){var a=[];for(var i=0;i<t;i++)for(var j=1;j<=n;j++)a.push(String.fromCharCode(65+i)+'-'+j);return a}
+  function addP(name){S.people.push({id:S.nid++,name:name,seat:'',paid:false})}
+  load();
+  function seatsOf(tabs){var a=[];tabs.forEach(function(t){for(var i=1;i<=t.n;i++)a.push(t.name+'-'+i)});return a}
+  if(!S.tables||!S.tables.length)S.tables=['A','B','C'].map(function(n){return {name:n,shape:'square',n:6}});
+  S.seats=seatsOf(S.tables);
+  var $=function(id){return document.getElementById(id)};
+  var yen=function(n){return '\u00a5'+Number(n).toLocaleString('ja-JP')};
+  var el=function(tag,txt,cls){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+  var tableOf=function(s){return s?(s.indexOf('-')>0?s.split('-')[0]:s):'席未定'};
+  var cur='',sel={},filt='all';
+
+  document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){
+    document.querySelectorAll('nav button').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+    ['in','pay','set'].forEach(function(t){$('p-'+t).classList.toggle('hid',t!==b.dataset.t)});
+    ({in:renderDraw,pay:renderPay,set:renderSet})[b.dataset.t]();
+  }});
+
+  function remaining(){var u={};S.people.forEach(function(p){if(p.seat)u[p.seat]=1});return S.seats.filter(function(s){return !u[s]})}
+
+  var NS='http://www.w3.org/2000/svg';
+  function se(tag,at,txt){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e}
+  function tableByName(n){return S.tables.filter(function(t){return t.name===n})[0]}
+  function tableSVG(t,hi){
+    var occ={};S.people.forEach(function(p){if(p.seat)occ[p.seat]=p.name});
+    var pos=[],W,H,tb,cx,cy,i;
+    if(t.shape==='round'){
+      var R=Math.max(54,Math.ceil(t.n*36/(2*Math.PI))),c=R+20;W=H=2*c;cx=cy=c;
+      tb=se('circle',{cx:c,cy:c,r:R-24});
+      for(i=0;i<t.n;i++){var a=-Math.PI/2+2*Math.PI*i/t.n;pos.push([c+R*Math.cos(a),c+R*Math.sin(a)])}
+    }else{
+      var top=Math.ceil(t.n/2),bot=t.n-top,w=Math.max(top,bot,1)*36-6;W=w+24;H=130;cx=12+w/2;cy=65;
+      tb=se('rect',{x:12,y:42,width:w,height:46,rx:6});
+      for(i=0;i<top;i++)pos.push([27+i*36,21]);
+      for(i=0;i<bot;i++)pos.push([27+i*36,109]);
+    }
+    var svg=se('svg',{viewBox:'0 0 '+W+' '+H,width:W,height:H,role:'img'});
+    tb.setAttribute('style','fill:var(--bg);stroke:var(--line)');svg.appendChild(tb);
+    var tt=se('text',{x:cx,y:cy,'text-anchor':'middle','dominant-baseline':'central'},t.name);
+    tt.setAttribute('style','fill:var(--sub);font-size:16px;font-weight:700');svg.appendChild(tt);
+    pos.forEach(function(q,k){
+      var lab=t.name+'-'+(k+1),on=lab===hi,who=occ[lab];
+      var r=se('rect',{x:q[0]-15,y:q[1]-15,width:30,height:30,rx:7});
+      r.setAttribute('style',on?'fill:var(--acc);stroke:var(--acc)':(who?'fill:var(--line);stroke:var(--line)':'fill:var(--card);stroke:var(--line)'));
+      var x=se('text',{x:q[0],y:q[1],'text-anchor':'middle','dominant-baseline':'central'},on?String(k+1):(who?who.slice(0,2):String(k+1)));
+      x.setAttribute('style','font-size:12px;font-weight:700;fill:'+(on?'#fff':'var(--ink)'));
+      svg.appendChild(r);svg.appendChild(x)});
+    return svg}
+  function renderMap(){var m=$('map');m.innerHTML='';S.tables.forEach(function(t){m.appendChild(tableSVG(t,''))})}
+
+  // ---- seat draw
+  function renderDraw(){
+    renderMap();
+    var g=$('unseated');g.innerHTML='';
+    S.people.filter(function(p){return !p.seat}).forEach(function(p){
+      var b=el('button',p.name,'pp');b.onclick=function(){draw(p)};g.appendChild(b)});
+    var un=S.people.filter(function(p){return !p.seat}).length;
+    if(!S.people.length){var w=el('div',null);w.style.gridColumn='1/-1';w.appendChild(el('div','名簿がまだ空です。設定で参加者の名前を登録してください。','sub'));var gb=el('button','設定を開く','small');gb.style.marginTop='8px';gb.onclick=function(){document.querySelector('nav button[data-t=set]').click()};w.appendChild(gb);g.appendChild(w)}
+    else if(!un)g.appendChild(el('div','全員の席が決まりました','sub'));
+    $('left').textContent='残り '+remaining().length+' 席 / 未決定 '+un+' 人';
+    var t=$('seated');t.innerHTML='';
+    S.people.filter(function(p){return p.seat}).forEach(function(p){
+      var tr=el('tr');tr.appendChild(el('td',p.name));tr.appendChild(el('td',p.seat));
+      var td=el('td');var b=el('button','戻す','small');b.style.padding='4px 8px';
+      b.onclick=function(){p.seat='';save();renderDraw()};
+      td.appendChild(b);tr.appendChild(td);t.appendChild(tr)});
+    if(!t.firstChild){var er=el('tr'),ec=el('td','まだ誰も席をひいていません');ec.style.color='var(--sub)';er.appendChild(ec);t.appendChild(er)}
+  }
+  function draw(p){
+    var rem=remaining();if(!rem.length){alert('席が残っていません。設定で席を追加してください。');return}
+    p.seat=rem[Math.floor(Math.random()*rem.length)];save();
+    $('rn').textContent=p.name+' さん';$('rs').textContent=p.seat;var tt=tableByName(tableOf(p.seat));$('rmap').innerHTML='';if(tt)$('rmap').appendChild(tableSVG(tt,p.seat));
+    $('result').classList.remove('hid');renderDraw();
+  }
+  $('rok').onclick=function(){$('result').classList.add('hid')};
+  $('addb').onclick=function(){var n=$('addn').value.trim();if(!n)return;addP(n);save();$('addn').value='';renderDraw()};
+
+  // ---- keypad
+  ['1','2','3','4','5','6','7','8','9','00','0','\u232b'].forEach(function(k){
+    var b=el('button',k);
+    b.onclick=function(){if(k==='\u232b')cur=cur.slice(0,-1);else{cur=(cur+k).replace(/^0+/,'');if(cur.length>7)cur=cur.slice(0,7)}renderPay(true)};
+    $('pad').appendChild(b)});
+
+  // ---- payment
+  function selIds(){return S.people.filter(function(p){return sel[p.id]&&!p.paid}).map(function(p){return p.id})}
+  function renderPay(keep){
+    var n=S.people.length,done=S.people.filter(function(p){return p.paid}).length;
+    var got=0,chg=0;S.pays.forEach(function(r){got+=r.total;chg+=r.change});
+    var st=$('pst');st.innerHTML='';
+    [[done+' / '+n+' 人','払い済み'],[(n-done)+' 人','未払い'],[yen(got),'受け取った合計'],[yen(got-chg),'手元に残るはずの額']].forEach(function(p){
+      var d=el('div',null,'stat');d.appendChild(el('b',p[0]));d.appendChild(el('span',p[1]));st.appendChild(d)});
+    var un=S.people.filter(function(p){return !p.paid}).map(function(p){return p.name});
+    $('unp').textContent=un.length?('未払い: '+un.join('、')):'全員払い済みです';
+    // chips
+    var tabs=['all'];S.people.forEach(function(p){if(!p.paid){var t=tableOf(p.seat);if(tabs.indexOf(t)<0)tabs.push(t)}});
+    if(tabs.indexOf(filt)<0)filt='all';
+    var c=$('chips');c.innerHTML='';
+    tabs.forEach(function(t){var b=el('button',t==='all'?'全員':t,'chip');b.setAttribute('aria-pressed',filt===t);b.onclick=function(){filt=t;renderPay(true)};c.appendChild(b)});
+    var g=$('plist');g.innerHTML='';
+    S.people.filter(function(p){return filt==='all'||p.paid===false&&tableOf(p.seat)===filt||(p.paid&&filt==='all')}).forEach(function(p){
+      var b=el('button',null,'pp'+(p.paid?' done':''));b.appendChild(el('span',p.name));b.appendChild(el('small',p.paid?'済':(p.seat||'')));
+      b.setAttribute('aria-pressed',!!sel[p.id]&&!p.paid);
+      if(!p.paid)b.onclick=function(){sel[p.id]=!sel[p.id];renderPay(true)};
+      g.appendChild(b)});
+    // amount
+    var ids=selIds(),need=ids.length*S.fee,v=cur?parseInt(cur,10):0;
+    $('need').textContent=ids.length?(ids.length+'人 × '+yen(S.fee)+' = '+yen(need)):'払った人を選んでください';
+    $('amt').textContent=yen(v);
+    $('chg').textContent=!ids.length||!cur?'':(v>=need?'お釣り '+yen(v-need):'不足 '+yen(need-v));
+    $('chg').style.color=v<need?'var(--acc)':'var(--ok)';
+    var q=$('quick');q.innerHTML='';
+    if(need){var o=[need,Math.ceil(need/1000)*1000,Math.ceil(need/10000)*10000,Math.ceil(need/10000)*10000+10000];
+      o.filter(function(x,i){return o.indexOf(x)===i}).forEach(function(x){var b=el('button',yen(x),'q');b.onclick=function(){cur=String(x);renderPay(true)};q.appendChild(b)})}
+    $('rec').disabled=!ids.length||!cur||v<need;
+    // records
+    var t=$('recs');t.innerHTML='';
+    S.pays.slice().reverse().forEach(function(r){
+      var tr=el('tr');tr.appendChild(el('td',r.names.join('、')));tr.appendChild(el('td',yen(r.total)+(r.change?' (釣'+yen(r.change)+')':''),'n'));
+      var td=el('td');var b=el('button','取消','small');b.style.padding='4px 8px';
+      b.onclick=function(){r.ids.forEach(function(id){var p=S.people.filter(function(x){return x.id===id})[0];if(p)p.paid=false});S.pays=S.pays.filter(function(x){return x!==r});save();renderPay(true)};
+      td.appendChild(b);tr.appendChild(td);t.appendChild(tr)});
+  }
+  $('selall').onclick=function(){
+    S.people.forEach(function(p){if(!p.paid&&(filt==='all'||tableOf(p.seat)===filt))sel[p.id]=true});renderPay(true)};
+  $('rec').onclick=function(){
+    var ids=selIds(),v=parseInt(cur,10),need=ids.length*S.fee;if(!ids.length||v<need)return;
+    var names=[];ids.forEach(function(id){var p=S.people.filter(function(x){return x.id===id})[0];p.paid=true;names.push(p.name);delete sel[id]});
+    S.pays.push({ids:ids,names:names,total:v,need:need,change:v-need,t:Date.now()});save();
+    $('pmsg').className='msg ok';$('pmsg').textContent=names.join('、')+' を記録しました。お釣り '+yen(v-need);
+    cur='';renderPay(true);
+  };
+  $('copy').onclick=function(){
+    var un=S.people.filter(function(p){return !p.paid}).map(function(p){return p.name});
+    var txt='未払い('+un.length+'人): '+(un.join('、')||'なし');
+    var done=function(ok){$('cmsg').className='msg'+(ok?' ok':'');$('cmsg').textContent=ok?'コピーしました':'コピーできませんでした。'};
+    try{navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
+  };
+
+  // ---- settings
+  var tset=[];
+  function readTables(){return tset.map(function(t){return {name:t.name,shape:t.shape,n:t.n}})}
+  function renderTables(){
+    var box=$('tset');box.innerHTML='';
+    tset.forEach(function(t){
+      var row=el('div',null,'row');row.style.alignItems='center';row.style.marginBottom='8px';
+      var nm=el('div','テーブル '+t.name);nm.style.flex='0 0 86px';
+      var sh=document.createElement('select');[['square','四角'],['round','丸']].forEach(function(o){var op=el('option',o[1]);op.value=o[0];sh.appendChild(op)});
+      sh.value=t.shape;sh.onchange=function(){t.shape=sh.value};
+      var n=document.createElement('input');n.type='number';n.min=1;n.max=20;n.value=t.n;n.inputMode='numeric';
+      n.oninput=function(){t.n=Math.max(1,Math.min(20,parseInt(n.value,10)||1))};
+      row.appendChild(nm);row.appendChild(sh);row.appendChild(n);row.appendChild(el('div','席','sub'));
+      box.appendChild(row)})}
+  function renderSet(){$('fee').value=S.fee;$('names').value=S.people.map(function(p){return p.name}).join('\n');tset=S.tables.map(function(t){return {name:t.name,shape:t.shape,n:t.n}});renderTables()}
+  $('addt').onclick=function(){if(tset.length>=26)return;tset.push({name:String.fromCharCode(65+tset.length),shape:'square',n:6});renderTables()};
+  $('delt').onclick=function(){if(tset.length>1){tset.pop();renderTables()}};
+  $('save').onclick=function(){
+    var m=$('smsg'),fee=parseInt($('fee').value,10);
+    var lines=function(id){var a=$(id).value.split('\n').map(function(s){return s.trim()}).filter(Boolean);return a.filter(function(x,i){return a.indexOf(x)===i})};
+    var names=lines('names'),tabs=readTables(),seats=seatsOf(tabs);
+    if(!(fee>0)){m.className='msg';m.textContent='会費を入力してください。';return}
+    if(!seats.length){m.className='msg';m.textContent='席を1つ以上入力してください。';return}
+    var old=S.people,np=[];
+    names.forEach(function(n){var f=old.filter(function(p){return p.name===n})[0];if(f)np.push(f);else np.push({id:S.nid++,name:n,seat:'',paid:false})});
+    np.forEach(function(p){if(p.seat&&seats.indexOf(p.seat)<0)p.seat=''});S.people=np;S.fee=fee;S.tables=tabs;S.seats=seats;save();
+    m.className='msg ok';m.textContent='保存しました。会費 '+yen(fee)+'・'+np.length+'人・席 '+seats.length+'つ';
+  };
+  var rs=0;
+  $('reset').onclick=function(){
+    if(!rs){rs=1;$('reset').textContent='もう一度押すと全消去';setTimeout(function(){rs=0;$('reset').textContent='今回の席・集金を全消去'},4000);return}
+    S.people.forEach(function(p){p.seat='';p.paid=false});S.pays=[];sel={};save();rs=0;
+    $('reset').textContent='今回の席・集金を全消去';$('smsg').className='msg ok';$('smsg').textContent='席と集金の記録を消しました。名簿は残っています。';
+  };
+
+  renderDraw();
+})();
+</script>
+</body>
+</html>
