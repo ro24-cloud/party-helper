@@ -1,0 +1,157 @@
+/* ===== 色（ライト / ダーク） ===== */
+:root {
+  --bg: #fdf0f4;
+  --card: #fff;
+  --ink: #3a2230;
+  --sub: #7d6070;
+  --line: #f0cddb;
+  --ind: #c93a72;      /* メインカラー */
+  --onind: #fff;       /* メインカラーの上の文字色 */
+  --acc: #c2410c;      /* 注意・不足 */
+  --ok: #2a7a4b;       /* 成功・お釣り */
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #241820; --card: #32202b; --ink: #f7e8ef; --sub: #c9a5b8; --line: #55384a;
+    --ind: #f58bb4; --onind: #3a0f22; --acc: #ffa066; --ok: #6fcf97;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #241820; --card: #32202b; --ink: #f7e8ef; --sub: #c9a5b8; --line: #55384a;
+  --ind: #f58bb4; --onind: #3a0f22; --acc: #ffa066; --ok: #6fcf97;
+  color-scheme: dark;
+}
+
+/* ===== 基本 ===== */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+body { min-height: 100vh; padding-bottom: 72px; }
+main { max-width: 520px; margin: 0 auto; padding: 14px; }
+h2 { font-size: 15px; margin: 18px 0 8px; color: var(--sub); font-weight: 700; }
+.hid { display: none !important; }
+
+/* ===== 余白ユーティリティ ===== */
+.left { text-align: left; }
+.top-gap { margin-top: 8px; }
+.top-gap-lg { margin-top: 14px; }
+.full { width: 100%; }
+
+/* ===== カード・テーブル ===== */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.table-card { padding: 4px 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 9px 4px; border-bottom: 1px solid var(--line); text-align: left; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ===== フォーム ===== */
+input, textarea, button { font: inherit; color: inherit; }
+input[type=text], input[type=number], textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: 18px;
+}
+textarea { font-size: 15px; min-height: 96px; }
+select {
+  font: inherit; font-size: 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+}
+label { display: block; font-size: 13px; color: var(--sub); margin: 10px 0 4px; }
+.row { display: flex; gap: 8px; }
+.row > * { flex: 1; }
+.add-btn { flex: 0 0 90px; }
+
+/* ===== ボタン ===== */
+button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 12px;
+  padding: 16px 0;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:active { transform: scale(.97); }
+button.q { font-size: 15px; padding: 12px 0; border-color: var(--ind); color: var(--ind); }
+button.go {
+  background: var(--ind); color: var(--onind); border-color: var(--ind);
+  font-size: 20px; margin-top: 12px; width: 100%; padding: 18px 0;
+}
+button.go:disabled { opacity: .4; }
+button.small { font-size: 14px; padding: 8px 10px; font-weight: 600; }
+button.tiny  { padding: 4px 8px; }
+button.warn  { color: var(--acc); border-color: var(--acc); }
+
+/* ===== 下のタブ ===== */
+nav {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: flex;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+nav button {
+  flex: 1; border: 0; border-radius: 0;
+  font-size: 15px; padding: 16px 0;
+  background: transparent; color: var(--sub);
+}
+nav button[aria-selected=true] { color: var(--ind); box-shadow: inset 0 3px 0 var(--ind); }
+
+/* ===== 集金画面 ===== */
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+.stat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--sub); }
+
+.amt { font-size: 44px; font-weight: 800; text-align: right; padding: 6px 4px; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.big { font-size: 30px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+.sub { font-size: 13px; color: var(--sub); text-align: right; min-height: 20px; }
+.pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.chip { padding: 8px 12px; font-size: 14px; border-radius: 20px; }
+.chip[aria-pressed=true] { background: var(--ind); color: var(--onind); border-color: var(--ind); }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pp { font-size: 16px; padding: 12px 6px; text-align: left; display: flex; justify-content: space-between; gap: 6px; }
+.pp[aria-pressed=true] { background: var(--ind); color: var(--onind); border-color: var(--ind); }
+.pp.done { opacity: .45; }
+.pp small { font-weight: 600; font-size: 13px; }
+
+/* ===== メッセージ ===== */
+.msg { color: var(--acc); font-size: 14px; min-height: 20px; margin-top: 6px; }
+.ok { color: var(--ok); }
+.ref { color: var(--acc); font-weight: 700; }
+
+/* ===== 席の図 ===== */
+.map { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.map svg, .mapcard svg { max-width: 100%; height: auto; }
+.mapcard { background: var(--card); border-radius: 12px; padding: 10px; max-width: 92%; color: var(--ink); }
+
+/* ===== 席が決まった時の全画面 ===== */
+#result {
+  position: fixed; inset: 0; z-index: 20;
+  background: var(--ind); color: var(--onind);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; text-align: center; padding: 24px;
+}
+#result .nm   { font-size: 22px; }
+#result .seat { font-size: clamp(56px, 20vw, 96px); font-weight: 800; line-height: 1.05; }
+#result .ch   { font-size: 20px; }
+#result button { margin-top: 20px; background: var(--onind); color: var(--ind); border: 0; padding: 16px 48px; }
